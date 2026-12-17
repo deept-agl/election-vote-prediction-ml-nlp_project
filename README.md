@@ -1,96 +1,77 @@
-# 🗳️ Voter Behavior Prediction & Text Analytics — Machine Learning + NLP Project
+# Election Vote Prediction and NLP in Python: 7 classifiers on exit-poll data + inaugural speech text analysis
 
-This project includes two major components:  
-1. **Predicting voter party choice using ML classification models**  
-2. **Text analysis of US presidential inaugural speeches using NLP**
-
-The project demonstrates end-to-end data preprocessing, model building, evaluation, and text mining workflows.
+**Part 1 predicts whether a voter picks Labour or Conservative from a 1,525-person exit poll, comparing Logistic Regression, LDA, KNN, Naive Bayes, Random Forest, AdaBoost and Gradient Boosting (best: 83.5% accuracy, 0.899 AUC). Part 2 uses NLTK to analyse the inaugural speeches of Roosevelt (1941), Kennedy (1961) and Nixon (1973): cleaning, stop words, word frequencies and word clouds.**
 
 ---
 
-## 📌 Problem 1: Voter Party Prediction (Exit Poll Model)
+## What this project does
 
-A leading news channel conducted a survey of **1525 voters** with **9 features** including age, economic conditions, political knowledge, and leadership ratings (Blair & Hague).  
-Goal: Predict whether a voter will vote for **Conservative** or **Labour**.
+**Part 1: classification**
+- Data: `Election_Data.xlsx`, 1,525 voters × 9 features: age, national and household economic condition ratings, ratings of Blair and Hague, Europe score, political knowledge, gender.
+- EDA, outlier check, encoding of `vote` and `gender`, VIF for multicollinearity, 70/30 split.
+- 7 models, plus tuned versions, compared on accuracy, precision, recall, F1 and ROC/AUC.
 
-### 🔍 Key Steps
+**Part 2: text analytics**
+- Speeches from NLTK's `inaugural` corpus.
+- Character, word and sentence counts, lower-casing, punctuation removal, stop words and lemmatization, then the top words per speech, a word cloud each and lexical dispersion plots.
 
-#### **1. Exploratory Data Analysis**
-- Checked data shape, duplicates, and missing values  
-- Removed irrelevant column `Unnamed: 0`  
-- Descriptive statistics for all attributes  
-- Univariate & bivariate plots  
-- Outlier detection using boxplots  
-- Pairplots & correlation matrix
+## Workflow
 
-#### **2. Data Preparation**
-- Encoded categorical variables (`vote`, `gender`)  
-- Verified scaling necessity  
-- Checked multicollinearity using **VIF**  
-- Train–test split: **70% train / 30% test**
+```mermaid
+flowchart LR
+    subgraph P1["Part 1 · ML"]
+        X[Election_Data.xlsx] --> E["EDA · encode · VIF"] --> SP[70/30 split] --> M["LR · LDA · KNN · NB<br/>RF · AdaBoost · GBoost 🏆"] --> R["Accuracy · F1 · AUC"]
+    end
+    subgraph P2["Part 2 · NLP"]
+        N["NLTK inaugural corpus<br/>1941 · 1961 · 1973"] --> PR["Clean · tokenize<br/>stop words · lemmatize"] --> FQ["Top words"] --> WC[Word clouds]
+    end
+```
 
----
+## Prerequisites
 
-## 🤖 Models Applied
+- Python 3.9+ and Jupyter
+- `pandas`, `numpy`, `scipy`, `statsmodels`, `scikit-learn`, `matplotlib`, `seaborn`, `nltk`, `wordcloud`, `openpyxl`
 
-A total of **7 classification models** were built:
+## Setup and run
 
-1. Logistic Regression  
-2. Linear Discriminant Analysis (LDA)  
-3. K-Nearest Neighbors (KNN)  
-4. Gaussian Naive Bayes  
-5. Random Forest (Bagging)  
-6. AdaBoost  
-7. Gradient Boosting (Best Model)
+```bash
+git clone https://github.com/deept-agl/election-vote-prediction-ml-nlp_project.git
+cd election-vote-prediction-ml-nlp_project
+pip install pandas numpy scipy statsmodels scikit-learn matplotlib seaborn nltk wordcloud openpyxl jupyter
+python -c "import nltk; nltk.download('inaugural'); nltk.download('stopwords'); nltk.download('punkt'); nltk.download('wordnet')"
+jupyter notebook ML_Deepti_Agrawal_Project.ipynb
+```
 
-### 🏆 Best Performing Model: Gradient Boosting
-- **Test Accuracy:** 83.5%  
-- **AUC:** 89.93%  
-- **High recall, precision, and F1-score**  
-- Outperforms all other models in predictive strength  
+The notebook reads **`Election_Data (1).xlsx`**, but the file in the repo is `Election_Data.xlsx`. Rename the file or change that `read_excel` line. The full write-up is `ML_Project_Report_Deepti_Agrawal.docx`.
 
-### 🔑 Insights
-- Europe score, Blair rating, and Hague rating are strong predictors  
-- Lower economic conditions → Conservative vote  
-- High Euroscepticism → Conservative vote  
-- Labour voters tend to rate Blair higher and support EU integration  
+## Results
 
----
+**Best model: Gradient Boosting**, test accuracy 83.5%, AUC 0.899.
 
-## 📌 Problem 2: NLP Analysis of US Presidential Speeches
+- Strongest predictors: Europe score and the Blair and Hague ratings.
+- Eurosceptic voters and voters who rate the economy poorly lean Conservative. Voters who rate Blair highly lean Labour.
 
-Speeches analyzed:
-- **Franklin D. Roosevelt (1941)**  
-- **John F. Kennedy (1961)**  
-- **Richard Nixon (1973)**  
+**Speeches:** Roosevelt's top words are *nation, life, people*. Kennedy's are *world, side, power*. Nixon's are *America, peace, world*.
 
-### 🔍 Text Processing Steps
-- Lowercasing  
-- Removing special characters  
-- Tokenization  
-- Stopword removal  
-- Lemmatization  
-- Frequency distribution  
-- Word cloud generation  
-- Lexical dispersion plots  
+## Troubleshooting
 
-### 🧠 Insights
-- Roosevelt: Top words — *nation, life, people*  
-- Kennedy: Top words — *world, side, power*  
-- Nixon: Top words — *America, peace, world*  
-- Word clouds confirm speech themes visually
+| Problem | Fix |
+|---|---|
+| `FileNotFoundError: Election_Data (1).xlsx` | Rename `Election_Data.xlsx` or edit the path in the notebook. |
+| `LookupError: Resource inaugural not found` | Run the `nltk.download(...)` line above. |
+| `ModuleNotFoundError: wordcloud` | `pip install wordcloud` |
 
----
+## What you'll learn
 
-## 🛠️ Tech Stack
-- Python  
-- Pandas, NumPy  
-- Scikit-Learn  
-- Matplotlib, Seaborn  
-- NLTK  
-- WordCloud  
-- Statsmodels  
+- Comparing linear, distance-based, probabilistic and ensemble classifiers
+- Multicollinearity checks with VIF
+- Basic NLP with NLTK: tokenizing, stop words, frequency distributions and word clouds
+## More from DeeptiBuilds
 
+I build real Snowflake, data engineering and Gen AI projects every week and share the code here.
 
+[![YouTube](https://img.shields.io/badge/YouTube-@DeeptiBuilds-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@DeeptiBuilds)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Deepti%20Agrawal-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/deeptiagrawal29)
+[![Medium](https://img.shields.io/badge/Medium-Articles-000000?style=for-the-badge&logo=medium&logoColor=white)](https://medium.com/@deepti.agl2912)
 
-⭐ If you found this project helpful, consider starring the repository!
+If this helped, a ⭐ on the repo helps other people find it.
